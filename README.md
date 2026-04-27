@@ -2,53 +2,43 @@
     flowchart TD
     A([Début])
 
-    B["Définir les groupes par défaut<br/>
-    • TCH-ECO-DIRECTION-EDUCATION<br/>
-    • TCH-ARCH-CONSCO-HC-RESTREINT-TMP"]
+    B["Toujours appliqué<br/>
+    • Direction de l'éducation<br/>(Groupe TCH-ARCH-CONSCO-HC-RESTREINT)"]
+
+    L{Niveau de sensibilité<br/>= « Huis clos restreint» ?}
 
     C{Niveau de sensibilité<br/>= « Huis clos » ?}
     D{Niveau de sensibilité<br/>= « Public » ?}
 
-    E{Tag contient :<br/>
-    Comité de l’apprentissage parallèle dirigé<br/>
-    pour élèves dispensés de fréquentation scolaire ?}
+    E{Tags contient}
 
-    F["Ajouter le groupe<br/>
-    TCH-ECO-AGENTE-SUPERVISION-RESPONSABLE-DOSSIER"]
+    F["Ajouter le Daphne Wallbridge<br/>(Groupe TCH-ECO-AGENTE-SUPERVISION-RESPONSABLE-DOSSIER)"]
 
-    G{Tag contient :<br/>
-    Comité responsable des audiences de renvoi<br/>
-    et d’appel à une suspension d’élèves ?}
-
-    H["Ajouter le groupe<br/>
-    TCH-ECO-AGENTE-SUPERVISION-RESPONSABLE-DOSSIER-2"]
-
-    I{Tag contient :<br/>
-    Comité d’évaluation du rendement de la direction de l’éducation<br/>
-    OU Comité exécutif ?}
+    H["Ajouter Angèle Rivard<br/>(Groupe TCH-ECO-AGENTE-SUPERVISION-RESPONSABLE-DOSSIER-2)"]
 
     J[Aucune action supplémentaire]
 
-    K["Ajouter le groupe<br/>
-    TCH-ARCH-CONSCO-HC-TMP"]
+    K["Ajouter Richard, Michelle, Mario, Karine, Angèle, Daphne et Lynn<br/>(Groupe TCH-ARCH-CONSCO-HC)"]
 
     Z([Fin])
 
     A --> B
-    B --> C
+    B --> L
+    L -- Non --> C
+    L -- Oui --> Z
 
     C -- Oui --> E
     C -- Non --> D
     D --> E
 
-    E -- Oui --> F
-    E -- Non --> G
+    E -- Comité de l’apprentissage parallèle dirigé pour élèves dispensés de fréquentation scolaire --> F
 
-    G -- Oui --> H
-    G -- Non --> I
+    E -- Comité responsable des audiences de renvoi et d’appel à une suspension d’élèves ? --> H
 
-    I -- Oui --> J
-    I -- Non --> K
+    E -- Comité d’évaluation du rendement de la direction de l’éducation
+    OU
+    Comité exécutif ? --> J
+    E -- Autre --> K
 
     F --> Z
     H --> Z
